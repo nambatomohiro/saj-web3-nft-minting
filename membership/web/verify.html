@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>会員証を確認する | SAJ 会員証NFT</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/verify.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="/">SAJ 会員証NFT</a><nav><a href="/member">会員限定ページ</a></nav></header>
+  <main class="page narrow">
+    <h1 id="heading">会員証を確認する</h1>
+    <p id="guide" class="lead">ウォレットにある有効な正式会員証で、会員限定ページへ進めます。</p>
+    <section class="sheet">
+      <p>PCではMetaMask拡張が有効なブラウザーを使います。スマホでは下のURLをMetaMaskアプリのブラウザーで開いてください。</p>
+      <label>署名ページのURL<input id="current-url" readonly></label>
+      <div class="controls helper">
+        <button id="copy" class="secondary" type="button">URLをコピー</button>
+        <button id="verify" type="button" hidden>ウォレットで署名する</button>
+      </div>
+      <div id="message" class="notice" role="status" aria-live="polite"></div>
+      <a class="button helper" id="members" href="/member" hidden>会員限定ページを開く</a>
+    </section>
+  </main>
+</body>
+</html>

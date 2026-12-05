@@ -20,13 +20,21 @@
     "sweep": "hardhat --network localhost sweep",
     "sweep:amoy": "hardhat --network amoy sweep",
     "funding-status": "hardhat --network localhost funding-status",
-    "funding-status:amoy": "hardhat --network amoy funding-status"
+    "funding-status:amoy": "hardhat --network amoy funding-status",
+    "seminar": "node scripts/seminar.js",
+    "mint:member": "node scripts/member-mint.js",
+    "membership:serve": "node membership/server.js",
+    "membership:deploy": "hardhat membership-deploy",
+    "test:membership": "node --test test/membership/*.test.js"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",
     "hardhat": "^2.24.0"
   },
   "dependencies": {
-    "@openzeppelin/contracts": "^5.0.0"
+    "@openzeppelin/contracts": "^5.0.0",
+    "csv-parse": "5.6.0",
+    "ethers": "6.17.0",
+    "qrcode": "1.5.4"
   }
 }

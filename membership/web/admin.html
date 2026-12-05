@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>セミナー運営 | SAJ 会員証NFT</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="/">SAJ 会員証NFT</a><nav><a href="/reception">受付画面</a></nav></header>
+  <main class="page">
+    <h1>セミナー運営</h1>
+    <p class="lead">セミナー、会員名簿、発行招待を管理します。</p>
+    <form id="login" class="sheet narrow">
+      <label>運営ログインコード<input name="secret" type="password" autocomplete="current-password" required></label>
+      <div><button type="submit">ログイン</button></div>
+    </form>
+    <div id="message" class="notice" role="status" aria-live="polite"></div>
+    <div id="operations" class="flow helper" hidden>
+      <div>
+        <section class="sheet">
+          <h2>セミナーを作成</h2>
+          <form id="seminar">
+            <div class="field-pair">
+              <label>発行モード<select name="mode"><option value="practice">体験セミナー</option><option value="official">正式会員証</option></select></label>
+              <label>受付方式<select name="admission"><option value="shared_qr">共通QR</option><option value="individual">個別招待</option></select></label>
+            </div>
+            <div class="field-pair">
+              <label>開始時刻<input name="startsAt" type="datetime-local" required></label>
+              <label>終了時刻<input name="endsAt" type="datetime-local" required></label>
+            </div>
+            <label id="capacity">共通QRの定員<input name="capacity" type="number" min="1" step="1" required></label>
+            <div><button type="submit">セミナーを作成</button></div>
+          </form>
+        </section>
+        <section class="sheet">
+          <h2>会員名簿を取り込む</h2>
+          <form id="roster">
+            <label>会員名簿CSV<input name="file" type="file" accept=".csv,text/csv" required><small>見出しは <code>member_id,active</code>。有効は <code>true</code>、退会は <code>false</code> を入力します。</small></label>
+            <div><button type="submit">CSVを取り込む</button></div>
+          </form>
+        </section>
+        <section class="sheet">
+          <h2>個別招待を作成</h2>
+          <form id="invitation">
+            <label>セミナー<select name="seminarId" required></select></label>
+            <label id="member-id">会員ID<input name="memberId" maxlength="128"></label>
+            <label>受取ウォレット<input name="wallet" placeholder="0x…"><small id="wallet-hint"></small></label>
+            <div><button type="submit">個別招待を作成</button></div>
+          </form>
+        </section>
+      </div>
+      <div>
+        <section id="invite-link" class="sheet" hidden>
+          <h2 id="invite-title">招待リンク</h2>
+          <img id="invite-qr" class="qr" alt="セミナーの共通QR" hidden width="300" height="300">
+          <label>招待URL<input id="invite-url" readonly></label>
+          <button id="copy" class="secondary helper" type="button">招待URLをコピー</button>
+          <p class="muted helper">URLは作成時に表示されます。配布用に保存してください。</p>
+        </section>
+        <section class="sheet">
+          <h2>発行した招待</h2>
+          <div id="invitations" class="items"></div>
+        </section>
+        <section id="action" class="sheet" hidden>
+          <h2>オンチェーンの失効</h2>
+          <p id="action-text"></p>
+          <dl id="owner-panel" class="details" hidden><dt>管理ウォレット</dt><dd id="owner"></dd></dl>
+          <div class="controls"><button id="submit-action" type="button" hidden>MetaMaskで承認</button><button id="check-action" class="secondary" type="button">状態を再確認</button></div>
+          <p id="action-status" class="notice" role="status"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

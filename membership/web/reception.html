@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>来場者受付 | SAJ 会員証NFT</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/reception.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="/">SAJ 会員証NFT</a><nav><a href="/admin">セミナー運営</a></nav></header>
+  <main class="page narrow">
+    <h1>来場者受付</h1>
+    <p class="lead">来場者ごとにQRを発行して、本人のウォレットで会員証を確認します。</p>
+    <form id="login" class="sheet">
+      <label>受付ログインコード<input name="secret" type="password" autocomplete="current-password" required></label>
+      <div><button type="submit">ログイン</button></div>
+    </form>
+    <section class="sheet" id="desk" hidden>
+      <form id="create">
+        <label>受付方式<select name="mode"><option value="practice">練習用受付</option><option value="official">正式受付</option></select></label>
+        <div><button type="submit">来場者用のQRを発行</button></div>
+      </form>
+      <div id="presentation" class="helper" hidden>
+        <h2 id="qr-title"></h2>
+        <img id="qr" class="qr" width="300" height="300" alt="来場者のウォレット署名ページを開くQR">
+        <p id="deadline" class="muted"></p>
+        <label>来場者用リンク<input id="link" readonly></label>
+        <button type="button" class="secondary helper" id="copy">リンクをコピー</button>
+      </div>
+      <div class="notice" id="result" role="status" aria-live="polite"></div>
+      <dl id="result-details" class="details" hidden>
+        <dt>ウォレット</dt><dd id="address"></dd><dt>照会ブロック</dt><dd id="block"></dd>
+      </dl>
+    </section>
+    <div class="notice" id="message" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>

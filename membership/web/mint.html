@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>会員証NFTを発行する | SAJ</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/mint.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="/">SAJ 会員証NFT</a><nav><a href="/verify">会員証を確認</a></nav></header>
+  <main class="page">
+    <h1 id="title">会員証NFTを発行する</h1>
+    <p id="initial" class="lead">運営から届いた招待リンク、またはセミナー会場のQRから開いてください。</p>
+    <div class="flow">
+      <div>
+        <section id="invite" class="sheet" hidden>
+          <h2>Bashと連携する</h2>
+          <p>Bashで <code>npm run mint:member</code> を実行し、表示された入力欄に連携コードを貼り付けます。</p>
+          <button id="get-code" type="button">連携コードを取得</button>
+          <div id="code-panel" class="helper" hidden>
+            <label>連携コード<input id="code" readonly></label>
+            <button id="copy-code" class="secondary helper" type="button">連携コードをコピー</button>
+            <p class="muted helper">コードは5分以内に1回だけ使えます。</p>
+          </div>
+        </section>
+        <section id="wallet" class="sheet" hidden>
+          <h2>ウォレットで承認する</h2>
+          <dl class="details"><dt>ネットワーク</dt><dd id="network"></dd><dt>受取アドレス</dt><dd id="recipient">MetaMaskを接続してください。</dd></dl>
+          <div class="controls">
+            <button id="connect" type="button">MetaMaskを接続</button>
+            <button id="authorize" type="button" hidden>発行用に署名する</button>
+            <button id="send" type="button" hidden>NFTを発行する</button>
+            <button id="refresh" class="secondary" type="button">発行結果を確認</button>
+          </div>
+          <p class="muted helper">スマホの場合は、連携URLをMetaMaskアプリのブラウザーで開きます。</p>
+        </section>
+        <div id="message" class="notice" role="status" aria-live="polite"></div>
+        <section id="result" class="sheet helper" hidden>
+          <h2>NFTを発行しました</h2>
+          <dl class="details">
+            <dt>コントラクトアドレス</dt><dd id="address"></dd>
+            <dt>トークンID</dt><dd id="token"></dd>
+            <dt>トランザクション</dt><dd><a id="transaction"></a></dd>
+          </dl>
+          <details class="guide" open>
+            <summary>MetaMaskで画像を表示する</summary>
+            <ol>
+              <li>PC拡張版またはスマホ版で、発行先のネットワークを選びます。</li>
+              <li>発行したウォレットで「NFT」タブを開きます。</li>
+              <li>表示されない場合は「NFTをインポート」を選び、上のコントラクトアドレスとトークンIDを入力します。</li>
+            </ol>
+          </details>
+        </section>
+      </div>
+      <figure id="preview" hidden><img id="preview-image" width="960" height="600" alt="SAJ会員証NFTの画像"></figure>
+    </div>
+  </main>
+</body>
+</html>

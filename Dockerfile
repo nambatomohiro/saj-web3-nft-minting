@@ -20,6 +20,7 @@ RUN npm ci
 # ここでのCOPYは solc キャッシュを温めるのが目的。
 COPY hardhat.config.js ./
 COPY tasks/ tasks/
+COPY membership/deployments.js membership/deployments.js
 COPY contracts/ contracts/
 RUN npx hardhat compile
 
